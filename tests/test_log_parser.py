@@ -10,6 +10,7 @@ import tempfile
 # Ensure native-proxy is importable
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "native-proxy"))
 
+import pytest
 from hypothesis import assume, given, settings
 from hypothesis import strategies as st
 from log_parser import (
@@ -34,12 +35,8 @@ def nfw_log_lines(draw):
     hour = draw(st.integers(0, 23))
     minute = draw(st.integers(0, 59))
     second = draw(st.integers(0, 59))
-    src_ip = draw(st.from_regex(
-        r"[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}", fullmatch=True
-    ))
-    dst_ip = draw(st.from_regex(
-        r"[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}", fullmatch=True
-    ))
+    src_ip = draw(st.ip_addresses(v=4).map(str))
+    dst_ip = draw(st.ip_addresses(v=4).map(str))
     proto = draw(st.sampled_from(["TCP", "UDP"]))
     dpt = draw(st.integers(1, 65535))
     uid = draw(st.integers(0, 65535))
@@ -64,9 +61,7 @@ def non_nfw_lines(draw):
 @st.composite
 def iptables_entry(draw):
     """Generate a parsed iptables entry dict."""
-    dst_ip = draw(st.from_regex(
-        r"[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}", fullmatch=True
-    ))
+    dst_ip = draw(st.ip_addresses(v=4).map(str))
     dst_port = draw(st.integers(1, 65535))
     proto = draw(st.sampled_from(["TCP", "UDP"]))
     uid = draw(st.integers(0, 65535))
@@ -83,9 +78,7 @@ def iptables_entry(draw):
 @st.composite
 def existing_jsonl_entry(draw):
     """Generate an existing JSONL connection entry (as written by addon.py)."""
-    host = draw(st.from_regex(
-        r"[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}", fullmatch=True
-    ))
+    host = draw(st.ip_addresses(v=4).map(str))
     port = draw(st.integers(1, 65535))
     return {
         "host": host,
@@ -438,3 +431,25 @@ class TestMergeDedupesPerTransport:
         merged = merge_iptables_entries([self._iptables()], existing)
         for entry in existing:
             assert entry in merged
+
+
+class TestForgedLines:
+    """Lines a job step could write with logger; the kernel never prints these."""
+
+    BASE = ("Jun 10 12:00:00 runner kernel: [1.0] NFW-CONN: IN= OUT=eth0 "
+            "SRC={src} DST={dst} LEN=60 PROTO={proto} SPT=1 DPT={dpt} UID=1001 GID=1001")
+
+    @pytest.mark.parametrize("src,dst,proto,dpt", [
+        ("10.0.0.1", "evil.example", "TCP", "443"),
+        ("not-an-ip", "1.1.1.1", "TCP", "443"),
+        ("10.0.0.1", "1.1.1.1", "HTTPS", "443"),
+        ("10.0.0.1", "1.1.1.1", "TCP", "70000"),
+    ])
+    def test_impossible_fields_are_dropped(self, src, dst, proto, dpt):
+        line = self.BASE.format(src=src, dst=dst, proto=proto, dpt=dpt)
+        assert parse_nfw_log_line(line) is None
+
+    @pytest.mark.parametrize("proto", ["TCP", "UDP", "ICMPv6", "47"])
+    def test_real_kernel_values_parse(self, proto):
+        line = self.BASE.format(src="10.0.0.1", dst="2606:4700::1111", proto=proto, dpt="443")
+        assert parse_nfw_log_line(line) is not None

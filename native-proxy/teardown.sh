@@ -528,7 +528,12 @@ if [ "${CONN_LOGGING}" = "true" ]; then
     # Under disable-sudo the runner user reads the log through its adm group.
     KLOG_SUDO=(sudo)
     [ "${SUDO_LOCKED}" = "true" ] && KLOG_SUDO=()
-    if [ -n "${KLOG_PATH}" ] && [ -f "${KLOG_PATH}" ]; then
+    # journald's kernel transport can't be forged by a job step; a log file
+    # can, via logger -t kernel, so the file is only the fallback.
+    if [ -n "${NFW_KLOG_SINCE:-}" ] && command -v journalctl &>/dev/null \
+            && { [ -d /run/log/journal ] || [ -d /var/log/journal ]; }; then
+        { ${KLOG_SUDO[@]+"${KLOG_SUDO[@]}"} journalctl -k --no-pager -o short --since "@${NFW_KLOG_SINCE}" | grep -aE 'NFW-(CONN|CTR): '; } > "${KLOG_EXCERPT}" 2>/dev/null || true
+    elif [ -n "${KLOG_PATH}" ] && [ -f "${KLOG_PATH}" ]; then
         KLOG_SIZE="$(${KLOG_SUDO[@]+"${KLOG_SUDO[@]}"} stat -c %s "${KLOG_PATH}" 2>/dev/null || echo 0)"
         # Smaller than at setup: rotated mid-job, so the whole file is new.
         [[ "${KLOG_OFFSET}" =~ ^[0-9]+$ ]] && [ "${KLOG_SIZE}" -ge "${KLOG_OFFSET}" ] || KLOG_OFFSET=0

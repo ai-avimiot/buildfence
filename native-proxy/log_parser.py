@@ -7,6 +7,7 @@ metadata. Pure functions with minimal I/O — file reading is the only
 side effect.
 """
 
+import ipaddress
 import os
 import re
 from typing import Optional
@@ -41,6 +42,20 @@ _SYSLOG_TS_PATTERN = re.compile(
 )
 
 
+_KERNEL_PROTOS = frozenset({"TCP", "UDP", "ICMP", "ICMPv6", "UDPLITE", "SCTP", "DCCP"})
+
+
+def _valid_fields(match: re.Match) -> bool:
+    """Only what the kernel LOG target can print; anything else is not a kernel line."""
+    try:
+        ipaddress.ip_address(match.group("src_ip"))
+        ipaddress.ip_address(match.group("dst_ip"))
+    except ValueError:
+        return False
+    proto = match.group("protocol")
+    return (proto in _KERNEL_PROTOS or proto.isdigit()) and 0 <= int(match.group("dst_port")) <= 65535
+
+
 def parse_nfw_log_line(line: str) -> Optional[dict]:
     """Parse a single syslog line with NFW-CONN prefix.
 
@@ -60,6 +75,9 @@ def parse_nfw_log_line(line: str) -> Optional[dict]:
         if match is None:
             return None
         container = True
+
+    if not _valid_fields(match):
+        return None
 
     ts_match = _SYSLOG_TS_PATTERN.search(line)
     timestamp = ts_match.group("timestamp") if ts_match else ""

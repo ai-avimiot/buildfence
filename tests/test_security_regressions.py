@@ -210,11 +210,21 @@ class TestPathTraversal:
         "/myorg/%2e%2e/attacker/repo",
         "/myorg/..%2fattacker",
         "/myorg\\..\\attacker",
+        "/myorg/..;/attacker/repo",
+        "/myorg/..;jsessionid=x/attacker",
+        "/myorg/.;/../attacker",
+        "/myorg/..%3b/attacker",
+        "/myorg/..%3B/attacker",
     ])
     def test_escape_is_not_matched(self, engine, path):
         entry = ConnectionEntry(timestamp="", protocol="https", host="github.com",
                                 port=443, path=path, method="GET")
         assert engine.evaluate(entry) == "blocked"
+
+    def test_semicolon_in_a_normal_segment_still_matches(self, engine):
+        entry = ConnectionEntry(timestamp="", protocol="https", host="github.com",
+                                port=443, path="/myorg/repo;v=1", method="GET")
+        assert engine.evaluate(entry) == "allowed"
 
     def test_plain_path_still_matches(self, engine):
         entry = ConnectionEntry(timestamp="", protocol="https", host="github.com",

@@ -335,6 +335,9 @@ def _normalise_path(path: str) -> str | None:
     segments = decoded.split("/")
     for i, seg in enumerate(segments):
         last = i == len(segments) - 1
+        # Tomcat-style servers drop ";params" first, so "..;x" climbs like "..".
+        if ";" in seg and seg.split(";", 1)[0] in (".", ".."):
+            return None
         if seg == ".":
             if last:
                 out.append("")
