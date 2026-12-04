@@ -8,15 +8,16 @@ We also publish floating tags for convenience.
 | Tag | Mutable | Points to |
 | --- | --- | --- |
 | `vX.Y.Z` (for example `v3.1.3`) | No | One exact release |
-| `vX` (for example `v3`) | Yes | The latest `X.Y.Z` in that major |
+| `vX.Y` (for example `v4.0`) | Yes | The latest patch of that minor |
+| `vX` (for example `v4`) | Yes | The latest `X.Y.Z` in that major |
 | `latest` | Yes | The newest release across all majors |
 
 - Pin production and security-sensitive pipelines to `vX.Y.Z` or a commit SHA.
+- Use `vX.Y` to get patches automatically. Move to a new minor by hand.
 - Use `vX` to get fixes and features without breaking changes.
 - `latest` suits demos and quick starts. It isn't recommended for production.
 
-The container images (`ghcr.io/ai-avimiot/buildfence`, `…/buildfence-proxy`) use the same scheme.
-Their tags are `X.Y.Z`, `X.Y` and `latest`, where `latest` is the newest released image.
+The container images use the same scheme. See [Container images](#container-images).
 
 ## Pinning to a SHA
 
@@ -27,7 +28,8 @@ The release page also shows the commit SHA next to the tag.
 
 ## What bumps the number
 
-- **Patch** (`x.y.Z`): bug fixes and doc changes, with no change in behaviour.
+- **Patch** (`x.y.Z`): bug fixes, security fixes, dependency updates and doc changes, with no change in behaviour.
+  Patch release notes start with "Patch release".
 - **Minor** (`x.Y.z`): new features that keep compatibility, such as a new optional input or a new policy field with a safe default.
 - **Major** (`X.y.z`): **breaking** changes, for example:
   - a policy-schema change that makes existing `network-policy.yml` files invalid
@@ -57,7 +59,7 @@ Their tags follow the same rules as the action tags.
 | Image tag | Points to |
 | --- | --- |
 | `:4.0.2` | That release, never moves |
-| `:4.0` | Latest 4.0.x release |
+| `:4.0` | Latest 4.0.x release (patches only) |
 | `:4` | Latest 4.x release |
 | `:latest` | Latest release |
 | `:edge` | Latest commit on `main`, not released |
@@ -66,5 +68,6 @@ Their tags follow the same rules as the action tags.
 ## Recommendation
 
 - **Production and security-sensitive pipelines:** pin to an exact `vX.Y.Z` or a commit SHA. BuildFence is a supply-chain tool, so treat a mutable tag as a dependency that can change.
+- **Patches only, automatically:** use `@v4.0` and the `:4.0` images. You get security fixes and dependency updates; a new minor is your choice.
 - **Convenience within a major:** use `@v4` for fixes and features without breaking changes.
 - **`@latest`** follows every release, including future majors. It can pull in breaking changes, so avoid it in production.
