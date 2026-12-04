@@ -49,6 +49,20 @@ v4 is the first release as Avimiot BuildFence.
 Versions 1 to 3 were released as PipeWarden and are no longer published.
 Read [Migrating to v4.0](docs/migrating-to-v4.md) if you come from PipeWarden.
 
+## Container images
+
+Container mode pulls images from `ghcr.io/ai-avimiot/buildfence*`.
+Their tags follow the same rules as the action tags.
+
+| Image tag | Points to |
+| --- | --- |
+| `:4.0.2` | That release, never moves |
+| `:4.0` | Latest 4.0.x release |
+| `:4` | Latest 4.x release |
+| `:latest` | Latest release |
+| `:edge` | Latest commit on `main`, not released |
+| `:<sha>` | One commit |
+
 ## Recommendation
 
 - **Production and security-sensitive pipelines:** pin to an exact `vX.Y.Z` or a commit SHA. BuildFence is a supply-chain tool, so treat a mutable tag as a dependency that can change.
