@@ -1,9 +1,11 @@
 name: Build and push BuildFence container images
 
 on:
+  # Not tag pushes: "paths" filters those too, so releases without image changes built nothing.
+  release:
+    types: [published]
   push:
     branches: [main]
-    tags: ["v*"]
     paths:
       # BuildFence main image (container/Dockerfile)
       - 'container/**'
