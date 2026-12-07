@@ -31,7 +31,7 @@ RUN git clone --depth 1 -b "v${ACT_VERSION}" https://github.com/nektos/act.git /
          github.com/klauspost/compress@v1.20.5 \
          github.com/moby/go-archive@v0.3.3 \
          github.com/moby/sys/user@v0.5.1 \
-         golang.org/x/crypto@v0.59.0 \
+         golang.org/x/crypto@v0.60.0 \
          golang.org/x/net@v0.63.0 \
          golang.org/x/text@v0.44.0 \
     && go mod tidy \
