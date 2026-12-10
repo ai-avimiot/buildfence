@@ -41,7 +41,7 @@ RUN git clone --depth 1 -b "v${ACT_VERSION}" https://github.com/nektos/act.git /
 # Stage 3: pre-cache common GitHub Actions
 # Pinned by digest (tag kept for readability; Dependabot refreshes it).
 # To refresh manually: docker buildx imagetools inspect ubuntu:<tag>
-FROM ubuntu:26.04@sha256:065aa8626841f16057b78b027b464cd59c4fac36c204c72dcbf48d66f5fa8a96 AS act-download
+FROM ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd AS act-download
 RUN apt-get update -qq && apt-get install -y -qq git
 
 # Pre-cache common GitHub Actions so act doesn't clone them at runtime.
@@ -60,7 +60,7 @@ RUN mkdir -p /opt/act-cache \
        done
 
 # Stage 4: runtime image — same Ubuntu LTS (and digest) as build stage.
-FROM ubuntu:26.04@sha256:065aa8626841f16057b78b027b464cd59c4fac36c204c72dcbf48d66f5fa8a96
+FROM ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 
 # Avoid interactive prompts during apt-get
 ENV DEBIAN_FRONTEND=noninteractive
