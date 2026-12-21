@@ -27,13 +27,13 @@ RUN git clone --depth 1 -b "v${ACT_VERSION}" https://github.com/nektos/act.git /
     && cd /src/act \
     && git rev-parse HEAD | grep -q "^${ACT_COMMIT}" \
     && go get \
-         github.com/go-git/go-git/v5@v5.19.4 \
-         github.com/klauspost/compress@v1.20.5 \
+         github.com/go-git/go-git/v5@v5.19.5 \
+         github.com/klauspost/compress@v1.21.0 \
          github.com/moby/go-archive@v0.3.3 \
          github.com/moby/sys/user@v0.5.1 \
-         golang.org/x/crypto@v0.60.0 \
-         golang.org/x/net@v0.63.0 \
-         golang.org/x/text@v0.44.0 \
+         golang.org/x/crypto@v0.62.0 \
+         golang.org/x/net@v0.65.0 \
+         golang.org/x/text@v0.45.0 \
     && go mod tidy \
     && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath \
          -ldflags "-s -w -X main.version=${ACT_VERSION}" -o /out/act .
