@@ -2,7 +2,7 @@
 # new image — a supply-chain risk). The tag is kept for readability; the digest
 # is authoritative. To refresh after a version bump (Dependabot also does this):
 #   docker buildx imagetools inspect mitmproxy/mitmproxy:<tag>
-FROM mitmproxy/mitmproxy:12.3.1@sha256:2711066c855659b5af8b1dbb84494ed3eff69b42ece439c60b4fe09a2db829d4
+FROM mitmproxy/mitmproxy:12.3.2@sha256:1287b9c8624fb66542863408db36775f990404ad3963df85557ad430057e7687
 
 USER root
 
