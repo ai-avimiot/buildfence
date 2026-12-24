@@ -1439,9 +1439,9 @@ tornado==6.5.10 \
     --hash=sha256:bdf942448169e5336451d0494d7e3d81cfa726d5aa312affdc4682dd62a62f6d \
     --hash=sha256:ce045d3c298fddd30e89a2777f97039d1b641eb9518ac7b26a4721903539c694
     # via mitmproxy
-types-pyyaml==6.0.12.20261206 \
-    --hash=sha256:1acf26554738b7149f32e6ee4337cbee0ac2223d385f8369fdfb0c2c6b70a44e \
-    --hash=sha256:ff9edf01ca2e513a10bfee745e6be045dc4e835491ecb4b2c55b583bfc6675a6
+types-pyyaml==6.0.12.20261220 \
+    --hash=sha256:3b04312cb013424b07765f8ab386cd26b5e2b7f22026afe2ea74e3992726067e \
+    --hash=sha256:d64bf06d1c034cfbf3c9abebefdb3df3432511e21703a2225322b1d7f973feee
     # via -r requirements/requirements.txt
 typing-extensions==4.16.0 \
     --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8 \
