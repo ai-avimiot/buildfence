@@ -13,7 +13,7 @@
 # mitmproxy itself cannot use and breaks the proxy at runtime. Raise these only
 # when the base image's mitmproxy version is bumped.
 
-pyyaml>=6.0.3
+pyyaml>=6.0.5
 
 # Used by proxy/addon.py for server-certificate verification
 # (see _get_trust_store, _cert_dns_names, verify_server_cert).
