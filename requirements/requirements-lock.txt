@@ -1163,8 +1163,8 @@ markupsafe==3.0.4 \
     #   flask
     #   jinja2
     #   werkzeug
-mitmproxy==12.3.1 \
-    --hash=sha256:87afb808ac8d55383dbe6aa30eadeb0fedaeffd26210e7e23c25c9cd43bdb36a
+mitmproxy==12.3.2 \
+    --hash=sha256:96b1f0e549b3a27b16256c47a2c6ffb9f016912f15ebbe1170c373a0fa967291
     # via -r requirements/requirements.txt
 mitmproxy-linux==0.12.16 ; sys_platform == 'linux' \
     --hash=sha256:2e661e5e0c7cf37e0d100b22126180ec07c619de96093f06ad655160a5f35f53 \
