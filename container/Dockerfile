@@ -14,7 +14,7 @@
 # Stage 1: grab the static Docker CLI binary
 # Pinned by digest (tag kept for readability; Dependabot refreshes it).
 # To refresh manually: docker buildx imagetools inspect docker:<tag>
-FROM docker:29-cli@sha256:4e60c31615e83523afbb59773b25d055c0da9edcd5f80a4c6a6eebad49de1a25 AS docker-cli
+FROM docker:29-cli@sha256:cc8dfc3346c62e18fef4a763004e6a4a09edbe23c2796b5a531bc416fea27439 AS docker-cli
 
 # Stage 2: build act from its release tag. Upstream release binaries lag far
 # behind Go and x/* security fixes, so rebuild with a current toolchain and
