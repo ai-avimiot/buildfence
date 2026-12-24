@@ -20,7 +20,7 @@ FROM docker:29-cli@sha256:4e60c31615e83523afbb59773b25d055c0da9edcd5f80a4c6a6eeb
 # behind Go and x/* security fixes, so rebuild with a current toolchain and
 # the patched module versions below.
 # Pinned by digest (tag kept for readability; Dependabot refreshes it).
-FROM --platform=$BUILDPLATFORM golang:1.27.5@sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb AS act-build
+FROM --platform=$BUILDPLATFORM golang:1.27.5@sha256:3e9fdd830830e9c6005d172aefd8a14aa1fd193c9975c6cb244b7810173f6d1a AS act-build
 ARG ACT_VERSION="0.2.99"
 ARG ACT_COMMIT="9ae6f10002"
 RUN git clone --depth 1 -b "v${ACT_VERSION}" https://github.com/nektos/act.git /src/act \
